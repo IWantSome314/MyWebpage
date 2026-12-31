@@ -1,13 +1,13 @@
 [
   {
-    "period": "2023 - 2023",
+    "period": "2023",
     "title": "AZ-900",
     "category": "Cloud",
     "description": "Azure fundamentals. Completed.",
     "skills": ["Azure"]
   },
   {
-    "period": "2027 - 2028",
+    "period": "2027",
     "title": "RHCSA",
     "category": "Linux",
     "description": "Linux Cert.",
