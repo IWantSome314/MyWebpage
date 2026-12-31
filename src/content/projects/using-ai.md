@@ -25,7 +25,7 @@ When I say "morning" to Claude, it reads me a short brief that I can listen to i
 - The weather and anything to watch for on the roads
 - What's on my to-do list, and what matters most that day
 - New vulnerabilities and patches in the areas I care about
-- A bit of tech news and one thing to learn
+- Tech news, new releases and one thing to learn
 - A practice question for my RHCSA, which I answer out loud
 
 It's built as a Claude skill, which is a set of written instructions that Claude follows each time. A scheduled task does the research overnight and saves it in Todoist, so the brief is ready when I am.
@@ -42,6 +42,14 @@ For each one, I want to know:
 - Whether it needs doing today, this week or can wait
 
 Anything outside those areas only gets a mention if it's big news or I'd learn something from it.
+
+### Staying up to date
+
+Technology moves quickly, so the brief is also how I keep up with it. Alongside the security news, it gives me:
+
+- Important updates and end of support dates, so I can plan ahead
+- A couple of tech stories, on things like Linux, Kubernetes, automation and AI, and why they matter to me
+- One idea from the day's news, explained simply enough that I could explain it to someone else
 
 ### The rules it follows
 
