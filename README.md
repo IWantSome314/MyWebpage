@@ -1,104 +1,82 @@
-# CareerPortfolio: Data-Driven Astro SSG
-Live Demo: [careerportofio.netlify.app](https://careerportofio.netlify.app)
+# hamishhunter.co.uk
 
-[![Astro](https://img.shields.io/badge/Astro-FF5D01?logo=astro&logoColor=white)](https://astro.build/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Contributions Welcome](https://img.shields.io/badge/🤝_Contributions-Welcome-blue)](CONTRIBUTING.md)
+My personal website: who I am, what I've worked on, and write-ups of my homelab projects.
 
-A high-performance, responsive portfolio built with **Astro**, **Tailwind CSS**, and **Native Browser Animations**. Designed to be 100% data-driven and easy to customize as a reusable template.
+**Live site:** [hamishhunter.co.uk](https://hamishhunter.co.uk)
 
-## 🌟 Highlights
-- **Zero-JS by Default:** Leveraging Astro's islands architecture.
-- **JSON-First:** Update your information in `src/data/` without touching any code.
-- **Built-in Themes**: Switch between multiple professional color palettes and light/dark modes from a single config file.
-- **Fully Responsive:** Optimized for mobile, tablet, and desktop.
-- **Performance:** Optimized for perfect Lighthouse scores.
+Built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com), and hosted on GitHub Pages.
 
-## 🛠️ Tech Stack
-- **Frontend:** [Astro](https://astro.build/) (Static Site Generation)
-- **Styling:** [Tailwind CSS](https://tailwindcss.com/)
-- **Icons:** [Iconify](https://iconify.design/) via `astro-icon`
-- **Deployment:** [Netlify](https://www.netlify.com)
-- **Backend:** [FastAPI](https://fastapi.tiangolo.com/) *(Works without backend — open source release coming soon)*
+## Run it locally
 
-## 🚀 Getting Started
-Follow these instructions to get a local copy up and running.
+You need Node.js 22.23.4 or newer. npm comes with it.
 
-### Prerequisites
-Make sure you have **Astro v6** and **Node.js** (v22.12.0 or higher) installed on your machine.
-
-### Installation
-1. Click **Use this template** on this repository.
-2. Choose **Create a new repository**.
-3. Clone your new repository: `git clone <your-repo-url>`
-4. Navigate to your repo: `cd <your-repo-name>`
-5. Install dependencies: `npm install`
-6. Start development server: `npm run dev`
-7. Update your content in `/src/data/`
-8. Build and deploy on your preferred platform
-
-
-## 🛠️ How to Customize
-To make this portfolio yours, simply edit the JSON files in `src/data/`.
-
-### 🎨 Switching Themes
-This template comes with multiple built-in color palettes. To change the theme of your portfolio, open `src/config.ts` and update the `baseTheme` variable to one of the available options:
-
-```typescript
-export const SITE_CONFIG = {
-  // Options: 'default', 'strategic', 'innovator', 'executive'
-  baseTheme: 'default', 
-};
-```
-*(The template will automatically handle the dark/light mode toggles for whichever base theme you choose!)*
-
-### 📁 Directory Structure
-```
-├── public/              # Static assets (placeholder.jpg, favicon)
-├── src/
-│   ├── components/      # Reusable Astro components
-│   ├── data/            # JSON files for project data
-│   ├── layouts/         # Layout templates with Meta tags
-│   ├── pages/           # Site routes (index.astro)
-│   └── styles/          # global css styles
-│   └── config.ts        # Global site configuration
-├── astro.config.mjs     # Astro configuration
-└── tsconfig.json        # Typescript configuration
+```bash
+git clone https://github.com/IWantSome314/MyWebpage.git
+cd MyWebpage
+npm install
+npm run dev
 ```
 
+Then open the address it prints, usually `http://localhost:4321`.
 
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts a local server that updates as you edit |
+| `npm run build` | Builds the full site into `dist/`, the same way the live deploy does |
+| `npm run preview` | Serves the built site locally |
 
+## Add a project
 
-#### Useful commands and links for reference:
+Each project is one Markdown file in `src/content/projects/`. The page and its homepage card are both made from that file.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+1. Create a file such as `src/content/projects/my-project.md`. The file name becomes the address, so this one would be `/my-project`.
+2. Start it with these details:
 
-Tailwind CSS: `npx astro add tailwind`
+   ```md
+   ---
+   title: My project
+   description: One sentence for the homepage card
+   date: 2027-01-31
+   category: homelab
+   images: ["/my-project.png"]
+   tech: ["Linux", "Proxmox"]
+   ---
 
-Inter font: `npm install @fontsource-variable/inter` 
+   A short introduction.
 
-Space Grotesk font: `npm install @fontsource-variable/space-grotesk`
+   ## Goals
 
-Astro-icon: `npx astro add astro-icon`
+   What I wanted to do.
+   ```
 
-Material Desing Icons: `npm install @iconify-json/mdi`
+3. Put the card images in `public/`. If there's more than one, the card rotates through them.
+4. Run `npm run build`. If a detail is missing, the build stops and says which one.
 
-https://docs.astro.build/en/guides/styling/#add-tailwind-4
+Each `##` heading gets a link at the top of the page. Projects are sorted by date, newest first.
 
-https://www.astroicon.dev
+## Update everything else
 
-https://icon-sets.iconify.design/mdi/?category=Material
+| To change | Edit |
+| --- | --- |
+| Intro and contact links | `src/data/home.json` |
+| Career | `src/data/career.json` |
+| Skills | `src/data/tech.json` |
+| Goals | `src/data/goals.json` |
+| Colour theme | `src/config.ts` |
+| Project page layout | `src/pages/[project].astro` |
+| Details each project needs | `src/content.config.ts` |
 
-## 🤝 Contributing
-Contributions are welcome!  
-Please read the [Contributing Guide](CONTRIBUTING.md) before opening a PR.
+## Making changes
 
-## 📝 License
-This project is licensed under the [MIT License](LICENSE)
+`main` is the live site. Every push to it runs [the deploy workflow](.github/workflows/deploy.yml), which builds the site and publishes it. If the build fails, the live site stays as it was.
+
+So changes go on a branch first:
+
+1. Create a branch: `git switch -c my-change`
+2. Make the change and run `npm run build`
+3. Push it and open a pull request
+4. Merge it into `main` to put it live
+
+## Credits
+
+Based on the [Career Portfolio theme](https://astro.build/themes/details/career-portfolio-data-driven-astro-ssg/) by Nabil Akhunjee, used under the [MIT License](LICENSE).
