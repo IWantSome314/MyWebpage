@@ -1,13 +1,22 @@
 ---
 title: Using AI
-description: How I use Claude to learn, get a morning brief and keep this website up to date
+description: How I use Claude to work more efficiently, keep on top of security news and learn as I go
 date: 2026-12-31
 category: ai
 images: ["/using-ai.svg"]
 tech: ["Claude", "Automation", "Todoist", "GitHub"]
 ---
 
-I mainly use AI to learn, rather than to copy and paste answers. When something breaks, I want to know why it broke, so I can fix it myself next time. Recently I've also been using Claude for day-to-day jobs. These are the main ones so far.
+I mainly use AI to learn, rather than to copy and paste answers. When something breaks, I want to know why it broke, so I can fix it myself next time. Recently I've also been using Claude to make the way I work more efficient, by handing over the routine parts so I can spend my time on the parts that need me.
+
+## How it makes me more efficient
+
+- **Less searching:** the research for my morning brief is done before I'm up, so I start the day knowing what matters instead of checking lots of different sites.
+- **Clearer priorities:** it goes through my to-do list and picks out the one to three things that matter most.
+- **Nothing gets lost:** if I think of something when I'm away from my desk, I can say it out loud and it goes into Todoist or my notes.
+- **Less repetitive work:** it can make a change, run the build and open a pull request, and I review the result.
+
+I still make the decisions. It does the gathering and the groundwork.
 
 ## My morning brief
 
