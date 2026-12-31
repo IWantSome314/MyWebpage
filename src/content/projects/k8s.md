@@ -1,10 +1,10 @@
 ---
 title: k8s
-description: Learning to build a kubernetes environment to develop my skills in containers and kubernetes
+description: Learning to build a Kubernetes environment to develop my skills in containers and Kubernetes
 date: 2026-05-18
 category: k8s
 images: ["/rancher.png", "/k8s.png"]
-tech: ["kubernetes", "HA", "Containers"]
+tech: ["Kubernetes", "HA", "Containers"]
 ---
 
 I'm rebuilding my Kubernetes cluster from scratch, so I've taken the old write-up down for now.
