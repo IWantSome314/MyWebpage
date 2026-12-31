@@ -7,6 +7,20 @@
     "skills": ["Storage and LVM", "Users and permissions", "SELinux", "systemd", "Networking and firewalld"]
   },
   {
+    "period": "After RHCSA",
+    "title": "RHCE in Ansible",
+    "category": "Automation",
+    "description": "Red Hat Certified Engineer, focused on automating Linux with Ansible.",
+    "skills": ["Ansible", "Playbooks", "Roles and collections"]
+  },
+  {
+    "period": "After RHCE",
+    "title": "Red Hat Certified Specialist in Security: Linux",
+    "category": "Security",
+    "description": "Securing Linux systems and keeping them compliant.",
+    "skills": ["Linux hardening", "SELinux", "Auditing", "Compliance"]
+  },
+  {
     "period": "2023 - 2023",
     "title": "AZ-900",
     "category": "Cloud",
