@@ -1,7 +1,7 @@
 [
   {
     "period": "2027 - 2028",
-    "title": "LPIC-101",
+    "title": "RHCSA",
     "category": "Linux",
     "description": "Linux Cert.",
     "skills": ["Open Source", "Documentation","Community"]
