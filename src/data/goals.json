@@ -1,17 +1,31 @@
 [
   {
-    "period": "2027 - 2028",
+    "period": "2023",
+    "title": "AZ-900",
+    "category": "Cloud",
+    "description": "Azure fundamentals. Completed.",
+    "skills": ["Azure"]
+  },
+  {
+    "period": "2027",
     "title": "RHCSA",
     "category": "Linux",
     "description": "Linux Cert.",
-    "skills": ["Storage and LVM", "Users and permissions", "SELinux", "systemd", "Networking and firewalld"]
+    "skills": ["Storage and LVM", "Users and permissions", "SELinux", "systemd", "Networking and firewalld"],
+    "current": true
   },
   {
-    "period": "2023 - 2023",
-    "title": "AZ-900",
-    "category": "Cloud",
-    "description": "Azure fundamentals",
-    "skills": ["Azure"]
+    "period": "After RHCSA",
+    "title": "RHCE in Ansible",
+    "category": "Automation",
+    "description": "Red Hat Certified Engineer, focused on automating Linux with Ansible.",
+    "skills": ["Ansible", "Playbooks", "Roles and collections"]
+  },
+  {
+    "period": "After RHCE",
+    "title": "Red Hat Certified Specialist in Security: Linux",
+    "category": "Security",
+    "description": "Securing Linux systems and keeping them compliant.",
+    "skills": ["Linux hardening", "SELinux", "Auditing", "Compliance"]
   }
-
 ]
