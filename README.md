@@ -59,6 +59,7 @@ Each `##` heading gets a link at the top of the page. Projects are sorted by dat
 | To change | Edit |
 | --- | --- |
 | Intro and contact links | `src/data/home.json` |
+| CV | `public/hamish-hunter-cv.pdf` |
 | Career | `src/data/career.json` |
 | Skills | `src/data/tech.json` |
 | Goals | `src/data/goals.json` |
