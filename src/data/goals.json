@@ -4,7 +4,7 @@
     "title": "RHCSA",
     "category": "Linux",
     "description": "Linux Cert.",
-    "skills": ["Open Source", "Documentation","Community"]
+    "skills": ["Storage and LVM", "Users and permissions", "SELinux", "systemd", "Networking and firewalld"]
   },
   {
     "period": "2023 - 2023",
