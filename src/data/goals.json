@@ -1,10 +1,18 @@
 [
   {
+    "period": "2023 - 2023",
+    "title": "AZ-900",
+    "category": "Cloud",
+    "description": "Azure fundamentals. Completed.",
+    "skills": ["Azure"]
+  },
+  {
     "period": "2027 - 2028",
     "title": "RHCSA",
     "category": "Linux",
     "description": "Linux Cert.",
-    "skills": ["Storage and LVM", "Users and permissions", "SELinux", "systemd", "Networking and firewalld"]
+    "skills": ["Storage and LVM", "Users and permissions", "SELinux", "systemd", "Networking and firewalld"],
+    "current": true
   },
   {
     "period": "After RHCSA",
@@ -19,13 +27,5 @@
     "category": "Security",
     "description": "Securing Linux systems and keeping them compliant.",
     "skills": ["Linux hardening", "SELinux", "Auditing", "Compliance"]
-  },
-  {
-    "period": "2023 - 2023",
-    "title": "AZ-900",
-    "category": "Cloud",
-    "description": "Azure fundamentals",
-    "skills": ["Azure"]
   }
-
 ]
