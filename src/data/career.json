@@ -22,5 +22,13 @@
     "type": "Full-time job",
     "description": "I completed a comprehensive two-year Modern Apprenticeship, transitioning from user-facing support to back-end infrastructure and high-performance computing. This rotation-based program provided a full-stack understanding of enterprise IT environments. It allowed me to create a solid foundation in all areas of IT.",
     "skills": ["Linux System Administration (CentOS, Red Hat, Rocky, Ubuntu)", "Azure", "User interaction", "HPC", "Data Center", "vCenter", "Bash", "Python", "SaltStack"]
+  },
+  {
+    "company": "KFC, Edinburgh",
+    "role": "Team Leader (part-time)",
+    "period": "2019 - 2026",
+    "type": "Part-time job",
+    "description": "I led shifts of up to 15 staff, handling rotas, stock and cash. I was also the person people came to when the technology broke, fixing problems with the tills and order screens and replacing network cables between the tills and their Ethernet points.",
+    "skills": ["Leadership", "Working under pressure", "Customer service", "Troubleshooting", "POS systems", "Network cabling"]
   }
 ]
