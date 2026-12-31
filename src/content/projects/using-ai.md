@@ -15,11 +15,26 @@ When I say "morning" to Claude, it reads me a short brief that I can listen to i
 
 - The weather and anything to watch for on the roads
 - What's on my to-do list, and what matters most that day
-- Security problems and patches for the kind of systems I run
+- New vulnerabilities and patches in the areas I care about
 - A bit of tech news and one thing to learn
 - A practice question for my RHCSA, which I answer out loud
 
 It's built as a Claude skill, which is a set of written instructions that Claude follows each time. A scheduled task does the research overnight and saves it in Todoist, so the brief is ready when I am.
+
+### What I look for
+
+There are far more vulnerabilities announced each day than I could read, so the brief filters them for me. I'm most interested in a few broad areas: Linux, virtualisation, containers, networking and the open source tools around them.
+
+For each one, I want to know:
+
+- What it is, in plain English
+- Whether it's already being used in attacks
+- Whether there's a fix yet, or only a workaround
+- Whether it needs doing today, this week or can wait
+
+Anything outside those areas only gets a mention if it's big news or I'd learn something from it.
+
+### The rules it follows
 
 The instructions are what keep it useful. Some of the rules in there are:
 
