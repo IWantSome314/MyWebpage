@@ -1,0 +1,88 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import ThemeToggle from '../components/theme-toggle.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((entry) => ({
+    params: { project: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { title, description, date, tech } = entry.data;
+const { Content, headings } = await render(entry);
+const sections = headings.filter((heading) => heading.depth === 2);
+const niceDate = date.toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<Layout title={title}>
+  <div class="fixed top-4 right-4 z-50">
+    <ThemeToggle />
+  </div>
+
+  <article class="max-w-4xl mx-auto px-4 py-20">
+    <a href="/#projects" class="text-accent hover:underline">← All projects</a>
+
+    <header class="mt-8 mb-12">
+      <h1 class="text-4xl md:text-6xl font-heading font-bold text-maintext">{title}</h1>
+      <p class="mt-4 text-lg text-gray font-body">{description}</p>
+      <p class="mt-2 text-sm text-subtext font-body">{niceDate}</p>
+
+      <div class="flex flex-wrap gap-2 mt-4">
+        {tech.map((item) => (
+          <span class="rounded-md text-xs px-3 py-1 bg-accent/5 border border-accent/10 text-accent">{item}</span>
+        ))}
+      </div>
+
+      {sections.length > 1 && (
+        <nav class="flex flex-wrap gap-x-6 gap-y-2 mt-8" aria-label="Sections">
+          {sections.map((section) => (
+            <a href={`#${section.slug}`} class="text-accent hover:underline">{section.text}</a>
+          ))}
+        </nav>
+      )}
+    </header>
+
+    <div class="project-content font-body">
+      <Content />
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .project-content {
+    color: var(--color-gray);
+    line-height: 1.7;
+  }
+  .project-content :global(h2),
+  .project-content :global(h3) {
+    color: var(--color-maintext);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    margin: 2.5rem 0 1rem;
+    scroll-margin-top: 2rem;
+  }
+  .project-content :global(h2) { font-size: 1.875rem; }
+  .project-content :global(h3) { font-size: 1.375rem; }
+  .project-content :global(p) { margin: 1rem 0; }
+  .project-content :global(ul) { list-style: disc; padding-left: 1.5rem; }
+  .project-content :global(ol) { list-style: decimal; padding-left: 1.5rem; }
+  .project-content :global(a) { color: var(--color-accent); text-decoration: underline; }
+  .project-content :global(img) { border-radius: 0.75rem; margin: 1.5rem 0; }
+  .project-content :global(pre) {
+    border: 1px solid color-mix(in srgb, var(--color-accent) 20%, transparent);
+    border-radius: 0.75rem;
+    margin: 1.5rem 0;
+    padding: 1rem;
+    overflow-x: auto;
+    font-size: 0.9rem;
+  }
+</style>
