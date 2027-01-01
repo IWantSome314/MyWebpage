@@ -194,7 +194,6 @@ This is a shortened version of mine:
 ```yaml
 base:
   '*':
-    - default.network.dns
     - default.account.ssh
     - default.account.sudo
     - default.patching
@@ -210,6 +209,114 @@ The names match the folders in the repo, so `default.patching` is `default/patch
 ```sh
 sudo salt 'radarr*' state.show_top
 ```
+
+## Managing the local firewall
+
+Each server has its own firewall, using nftables. The base rules in `default/network/firewall/init.sls` block everything coming in except what I allow.
+
+First, it installs nftables and creates a table and a chain to hold the rules:
+
+```yaml
+install_nft:
+  pkg.installed:
+    - name: nftables
+
+create_nft_table:
+  nftables.table_present:
+    - name: salt_firewall
+    - family: ipv4
+
+create_nft_input_chain:
+  nftables.chain_present:
+    - name: input
+    - table: salt_firewall
+    - family: ipv4
+    - table_type: filter
+    - hook: input
+    - priority: 0
+    - require:
+      - nftables: create_nft_table
+```
+
+Then it allows the server to talk to itself, and lets replies back in for connections it started:
+
+```yaml
+allow_loopback:
+  nftables.append:
+    - table: salt_firewall
+    - chain: input
+    - family: ipv4
+    - if: lo
+    - jump: accept
+    - save: True
+    - onchanges:
+      - nftables: create_nft_table
+
+allow_established:
+  nftables.append:
+    - table: salt_firewall
+    - chain: input
+    - family: ipv4
+    - match: state
+    - connstate: established,related
+    - jump: accept
+    - save: True
+    - onchanges:
+      - nftables: create_nft_table
+```
+
+The `onchanges` matters here. Salt doesn't recognise these two rules once they are in place, so without it, every highstate would add them again.
+
+SSH is only allowed from my own network. Swap the address for yours:
+
+```yaml
+allow_internal_ssh:
+  nftables.append:
+    - table: salt_firewall
+    - chain: input
+    - family: ipv4
+    - proto: tcp
+    - dport: 22
+    - saddr: 10.0.0.0/24
+    - match: state
+    - connstate: new
+    - jump: accept
+    - save: True
+```
+
+Dropping everything else comes last. If it came first, it could cut off my own connection before SSH was allowed:
+
+```yaml
+input_default_drop:
+  nftables.set_policy:
+    - table: salt_firewall
+    - chain: input
+    - family: ipv4
+    - policy: drop
+    - save: True
+```
+
+These rules only cover IPv4, so a server with a public IPv6 address needs its own set.
+
+### Opening ports for one server
+
+Anything extra goes in its own small file in `firewall-rules`, and the top file decides which servers get it. This is the one for my Minecraft server:
+
+```yaml
+minecraft-nft-rule:
+  nftables.append:
+    - table: salt_firewall
+    - chain: input
+    - family: ipv4
+    - proto: tcp
+    - dport: 25565
+    - match: state
+    - connstate: new
+    - jump: accept
+    - save: True
+```
+
+`firewall-rules/internal-http.sls` does the same for ports 80 and 443, but only from my own network. That way, the base rules stay the same everywhere, and I can see what each server has open from the top file.
 
 ## Patching
 
@@ -274,9 +381,10 @@ schedule:
     function: state.highstate
     minutes: 60
     splay: 300
+    run_on_start: True
 ```
 
-`splay` spreads the servers out over five minutes, so they don't all run at once.
+`splay` spreads the servers out over five minutes, so they don't all run at once. `run_on_start` also runs it when the minion starts, so a server that has just rebooted doesn't wait an hour for its firewall rules.
 
 This state, `default/minion/highstate/init.sls`, puts the schedule on each server:
 
