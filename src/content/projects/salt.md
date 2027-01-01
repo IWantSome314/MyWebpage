@@ -90,7 +90,7 @@ sudo dnf install salt-minion
 sudo systemctl enable --now salt-minion
 ```
 
-The next step is pointing it to the master. The config for this is held in `/etc/salt/minion`. In this file, you will need to set `master:`. You can overwrite the whole file like I have done below.
+The next step is pointing it to the master. The config for this is held in `/etc/salt/minion`. In this file, set `master: your-master-name`, using your master's hostname or IP address. Mine is called `slt-01`, and you can overwrite the whole file like I have done below.
 
 ```
 root@radarr:~# echo "master: slt-01" > /etc/salt/minion
