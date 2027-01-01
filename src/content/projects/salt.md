@@ -13,6 +13,7 @@ Salt is a management tool similar to Ansible. The key difference is that Salt ha
 
 - Setting up my servers as minions to talk to the master
 - Keeping my Salt states in Git, so a push is all it takes to make a change
+- Setting up a testing environment with GitFS, so I can try changes on a branch before they go live
 - Creating a top file for managed states, either targeted or global
 - Setting custom grains
 - Managed local firewall
