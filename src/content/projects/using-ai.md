@@ -1,20 +1,20 @@
 ---
 title: Using AI
-description: How I use Claude to work more efficiently, keep on top of security news and learn as I go
+description: How I use Claude in my homelab to learn new tools, keep on top of security news and try ideas out
 date: 2026-12-31
 category: ai
 images: ["/using-ai.svg"]
 tech: ["Claude", "Automation", "Todoist", "GitHub"]
 ---
 
-I mainly use AI to learn, rather than to copy and paste answers. When something breaks, I want to know why it broke, so I can fix it myself next time. Recently I've also been using Claude to make the way I work more efficient, by handing over the routine parts so I can spend my time on the parts that need me.
+I mainly use AI to learn, rather than to copy and paste answers. When something breaks, I want to know why it broke, so I can fix it myself next time. I use AI in my homelab to learn new tools, automate the boring bits, and try ideas out quickly.
 
-## How it makes me more efficient
+## How it helps me
 
 - **Less searching:** the research for my morning brief is done before I'm up, so I start the day knowing what matters instead of checking lots of different sites.
 - **Clearer priorities:** it goes through my to-do list and picks out the one to three things that matter most.
-- **Nothing gets lost:** if I think of something when I'm away from my desk, I can say it out loud and it goes into Todoist or my notes.
-- **Less repetitive work:** it can make a change, run the build and open a pull request, and I review the result.
+- **Nothing gets lost:** if I think of something when I'm out and about, I can say it out loud and it goes into Todoist or my notes.
+- **Less repetition:** it can make a change, run the build and open a pull request, and I review the result.
 
 I still make the decisions. It does the gathering and the groundwork.
 
@@ -71,7 +71,7 @@ I can also ask Claude to make a change for me, even by voice. It works on its ow
 - **It can be wrong.** While fixing a build error, Claude first blamed a comment. The real problem was a missing `</script>` tag, which we only found by looking at the actual code.
 - **Test the whole thing.** My site worked in development, but the full build failed on pages I hadn't opened. Running the full build before merging catches that.
 - **Keep a person in charge.** Branches and pull requests work just as well for checking AI changes as they do for checking my own.
-- **Be careful what you share.** Passwords, keys and sensitive work details don't belong in a chat.
+- **Be careful what you share.** Passwords, keys and other sensitive details don't belong in a chat.
 
 ## What's next
 
