@@ -194,6 +194,7 @@ This is a shortened version of mine:
 ```yaml
 base:
   '*':
+    - default.network.dns
     - default.account.ssh
     - default.account.sudo
     - default.patching
@@ -209,6 +210,116 @@ The names match the folders in the repo, so `default.patching` is `default/patch
 ```sh
 sudo salt 'radarr*' state.show_top
 ```
+
+## Managing DNS
+
+All my servers use Pi-hole for DNS, with `home.lab` as the search domain so short names like `radarr` work. My first version wrote `/etc/resolv.conf` on every server, which clashed with whatever was already managing that file.
+
+Each OS handles DNS differently, so `default/network/dns/init.sls` picks the right state:
+
+```jinja
+include:
+{% if grains['os_family'] == 'RedHat' %}
+  - .network-manager
+{% elif grains['os'] == 'Debian' %}
+  - .resolv-conf
+{% elif grains['os'] == 'Ubuntu' %}
+  - .resolved
+{% endif %}
+```
+
+This checks `os` for Debian and Ubuntu, because `os_family` says Debian for both. In the examples below, swap `10.0.0.53` for your own DNS server.
+
+### Rocky: NetworkManager
+
+```yaml
+networkmanager_dns:
+  file.managed:
+    - name: /etc/NetworkManager/conf.d/90-dns.conf
+    - user: root
+    - group: root
+    - mode: '0644'
+    - contents: |
+        # Managed by Salt
+        [global-dns]
+        searches=home.lab
+
+        [global-dns-domain-*]
+        servers=10.0.0.53
+
+networkmanager_service:
+  service.running:
+    - name: NetworkManager
+    - enable: True
+    - reload: True
+    - watch:
+      - file: networkmanager_dns
+```
+
+`watch` reloads NetworkManager only when the file changes.
+
+### Debian: resolv.conf
+
+Most of my Debian servers are Proxmox LXC containers. Proxmox writes `/etc/resolv.conf` itself each time a container starts, unless it finds an ignore file:
+
+```yaml
+pve_ignore_resolv_conf:
+  file.managed:
+    - name: /etc/.pve-ignore.resolv.conf
+    - contents: '# Managed by Salt'
+
+resolv_conf:
+  file.managed:
+    - name: /etc/resolv.conf
+    - contents: |
+        # Managed by Salt
+        search home.lab
+        nameserver 10.0.0.53
+```
+
+### Ubuntu: systemd-resolved
+
+Ubuntu uses systemd-resolved, and `/etc/resolv.conf` should be a link to it. This sets up resolved first, then the link, so DNS keeps working throughout:
+
+```yaml
+pve_ignore_resolv_conf:
+  file.managed:
+    - name: /etc/.pve-ignore.resolv.conf
+    - contents: '# Managed by Salt'
+
+resolved_dns:
+  file.managed:
+    - name: /etc/systemd/resolved.conf.d/90-dns.conf
+    - makedirs: True
+    - user: root
+    - group: root
+    - mode: '0644'
+    - contents: |
+        # Managed by Salt
+        [Resolve]
+        DNS=10.0.0.53
+        Domains=home.lab ~.
+
+resolved_service:
+  service.running:
+    - name: systemd-resolved
+    - enable: True
+    - watch:
+      - file: resolved_dns
+
+resolv_conf_symlink:
+  file.symlink:
+    - name: /etc/resolv.conf
+    - target: /run/systemd/resolve/stub-resolv.conf
+    - force: True
+    - require:
+      - file: pve_ignore_resolv_conf
+      - service: resolved_service
+```
+
+The `~.` sends every lookup to that DNS server, not just the `home.lab` ones.
+
+Before using this everywhere, check for servers where something else manages DNS, such as Tailscale or a VPN. Salt and the other tool would keep overwriting each other.
 
 ## Managing the local firewall
 
