@@ -184,3 +184,136 @@ sudo salt 'radarr*' state.apply saltenv=dev
 ```
 
 Once it works, I merge it into `main`.
+
+## Choosing what each server gets
+
+The top file, `top.sls`, sits at the root of the repo and decides which states go to which servers. `*` means every server, and anything else can be matched by name or by grains, which are facts Salt already knows about a server, such as its OS.
+
+This is a shortened version of mine:
+
+```yaml
+base:
+  '*':
+    - default.network.dns
+    - default.account.ssh
+    - default.account.sudo
+    - default.patching
+    - default.minion.highstate
+
+  'gitlab*':
+    - default.network.firewall
+    - firewall-rules.internal-http
+```
+
+The names match the folders in the repo, so `default.patching` is `default/patching/init.sls`. To see what a server will get:
+
+```sh
+sudo salt 'radarr*' state.show_top
+```
+
+## Patching
+
+My servers are a mix of Debian and Red Hat family, and each has its own tool for automatic updates. `default/patching/init.sls` checks the OS and includes the right state:
+
+```jinja
+include:
+{% if grains['os_family'] == 'RedHat' %}
+  - .dnf-automatic
+{% elif grains['os_family'] == 'Debian' %}
+  - .unattended_upgrades
+{% endif %}
+```
+
+The `if` is Jinja, which Salt runs first, before it reads the file as YAML. The dot at the start means a folder next to this file.
+
+The Red Hat state, `default/patching/dnf-automatic/init.sls`, installs the package, adds my config and turns on the timer:
+
+```yaml
+install_dnf_automatic:
+  pkg.installed:
+    - name: dnf-automatic
+
+dnf-automatic-config:
+  file.managed:
+    - name: /etc/dnf/automatic.conf
+    - source: salt://default/patching/dnf-automatic/automatic.conf
+    - user: root
+    - group: root
+    - mode: '0644'
+
+enable-dnf-timer:
+  service.running:
+    - name: dnf-automatic.timer
+    - enable: true
+```
+
+These are the settings that matter in `automatic.conf`. It installs every update, and only reboots when one needs it, such as a new kernel:
+
+```ini
+[commands]
+upgrade_type = default
+apply_updates = yes
+reboot = when-needed
+```
+
+Because a server can now reboot itself, anything important on it has to be enabled so it starts again on its own.
+
+## Running a highstate on a schedule
+
+A highstate applies everything the top file gives a server in one go. By hand, that is:
+
+```sh
+sudo salt '*' state.apply
+```
+
+I don't want to log in to the master to run that after every change, so each minion runs it once an hour. This is `schedule.conf`:
+
+```yaml
+schedule:
+  highstate:
+    function: state.highstate
+    minutes: 60
+    splay: 300
+```
+
+`splay` spreads the servers out over five minutes, so they don't all run at once.
+
+This state, `default/minion/highstate/init.sls`, puts the schedule on each server:
+
+```yaml
+highstate:
+  file.managed:
+    - name: /etc/salt/minion.d/schedule.conf
+    - source: salt://default/minion/highstate/schedule.conf
+    - user: root
+    - group: root
+    - mode: '0644'
+
+enable_minion:
+  service.enabled:
+    - name: salt-minion
+
+restart_minion:
+  cmd.run:
+    - name: salt-call --local service.restart salt-minion
+    - bg: True
+    - onchanges:
+      - file: highstate
+```
+
+- The file name has to end in `.conf`, or the minion ignores it.
+- The minion only reads its config when it starts, so it needs a restart. `onchanges` means that only happens when the file has changed.
+- `bg: True` runs the restart in the background. Otherwise, the minion would stop itself halfway through the job.
+- `enable_minion` makes sure the minion starts on boot. I found some of mine were disabled, so the master couldn't reach them.
+
+With GitFS and the schedule together, a change I push to `main` reaches every server within about an hour. It also means anything Salt manages that was changed by hand gets put back, so I do a full dry run before turning it on for a server:
+
+```sh
+sudo salt 'radarr*' state.apply test=True
+```
+
+To check a minion has picked up the schedule:
+
+```sh
+sudo salt 'radarr*' schedule.list
+```
