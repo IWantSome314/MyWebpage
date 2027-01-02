@@ -13,15 +13,16 @@
       "skills": [
         { "name": "SaltStack", "level": 2, "icon": "vscode-icons:file-type-saltstack" },
         { "name": "Actions", "level": 1, "icon": "devicon:githubactions-wordmark" },
-        { "name": "Terraform", "level": 1, "icon": "devicon:terraform" }
-        
+        { "name": "Terraform", "level": 1, "icon": "devicon:terraform" },
+        { "name": "Packer", "level": 1, "icon": "devicon:packer" }
       ]
     },
     {
       "title": "Tools",
       "skills": [
         { "name": "Visual Studio Code", "level": 2, "icon": "devicon:vscode"},
-        { "name": "Git", "level": 2, "icon": "devicon:git-wordmark"}
+        { "name": "Git", "level": 2, "icon": "devicon:git-wordmark"},
+        { "name": "GitLab", "level": 2, "icon": "devicon:gitlab" }
       ]
     },
     {
@@ -30,7 +31,21 @@
         { "name": "vSphere", "level": 2, "icon": "devicon:vsphere-wordmark" },
         { "name": "Proxmox", "level": 2, "icon": "devicon:proxmox-wordmark" },
         { "name": "IPAM", "level": 2, "icon": "devicon:netbox"},
-        { "name": "Firewall", "level": 2, "icon": "devicon:firebase"}
+        { "name": "Firewall", "level": 2, "icon": "devicon:opnsense"}
+      ]
+    },
+    {
+      "title": "Monitoring",
+      "skills": [
+        { "name": "Prometheus", "level": 2, "icon": "devicon:prometheus" },
+        { "name": "Grafana", "level": 2, "icon": "devicon:grafana" }
+      ]
+    },
+    {
+      "title": "Containers",
+      "skills": [
+        { "name": "Docker", "level": 2, "icon": "devicon:docker" },
+        { "name": "Kubernetes", "level": 1, "icon": "devicon:kubernetes" }
       ]
     }
   ]
