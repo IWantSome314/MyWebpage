@@ -13,7 +13,7 @@
       "skills": [
         { "name": "SaltStack", "level": 2, "icon": "vscode-icons:file-type-saltstack" },
         { "name": "Actions", "level": 1, "icon": "devicon:githubactions-wordmark" },
-        { "name": "Ansible", "level": 1, "icon": "skill-icons:ansible" }
+        { "name": "Terraform", "level": 1, "icon": "devicon:terraform" }
         
       ]
     },
