@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="A page of code with an arrow pointing to a stack of three servers">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e3a5f"/></linearGradient></defs>
+  <rect width="1280" height="720" fill="url(#g)"/>
+  <rect x="220" y="180" width="320" height="360" rx="36" fill="#38bdf8"/>
+  <g stroke="#0f172a" stroke-width="16" stroke-linecap="round"><path d="M275 250h120M310 310h170M310 370h130M310 430h170M275 490h40"/></g>
+  <path d="M590 360h90M650 320l40 40-40 40" fill="none" stroke="#f8fafc" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#0f172a" stroke="#38bdf8" stroke-width="8"><rect x="740" y="180" width="320" height="100" rx="24"/><rect x="740" y="310" width="320" height="100" rx="24"/><rect x="740" y="440" width="320" height="100" rx="24"/></g>
+  <g fill="#38bdf8"><circle cx="790" cy="230" r="13"/><circle cx="790" cy="360" r="13"/><circle cx="790" cy="490" r="13"/></g>
+  <g stroke="#f8fafc" stroke-width="14" stroke-linecap="round"><path d="M900 230h110M900 360h110M900 490h110"/></g>
+</svg>
